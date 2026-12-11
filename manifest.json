@@ -1,0 +1,14 @@
+{
+  "name": "Respira — Inspireza",
+  "short_name": "Respira",
+  "description": "Um espaço só seu para respirar, refletir e reconstruir-se um dia de cada vez.",
+  "lang": "pt",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#181A33",
+  "theme_color": "#181A33",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

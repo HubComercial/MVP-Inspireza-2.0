@@ -14,7 +14,7 @@
 </script>
 
 <title>Respira — um espaço só seu</title>
-<meta name="description" content="Um pronto-socorro emocional. Sem login, sem julgamento. Só você e um momento de pausa.">
+<meta property="og:title" content="Respira — um espaço só seu"><meta property="og:description" content="Um momento de pausa e cuidado emocional, sem login e sem julgamento."><meta property="og:type" content="website"><meta name="description" content="Um pronto-socorro emocional. Sem login, sem julgamento. Só você e um momento de pausa.">
 
 <!-- PWA — comentado para evitar problemas no GitHub Pages. Se quiser ativar, crie um arquivo manifest.json e sw.js separados -->
 <!-- <link rel="manifest" href="manifest.json"> -->
@@ -468,7 +468,11 @@ button{font-family:inherit; cursor:pointer; border:none; background:none; color:
     <div class="hero-cta-wrap">
       <button class="btn-primary" onclick="goTo('screen-checkin')">Começar</button>
       <p class="hero-foot">Leva menos de 1 minuto</p>
-      <button class="install-btn" id="installBtn" style="display:none;" onclick="installApp()">📲 Instalar app</button>
+      <button class="install-btn" id="installBtn" style="display:none;" onclick="installApp()">📲 Instalar app</button><div style="max-width:620px;margin:28px auto;padding:18px 20px;border:1px solid rgba(224,185,74,.45);border-radius:16px;background:rgba(255,255,255,.04);color:inherit;font-size:.95rem;line-height:1.6;text-align:left">
+<strong>Importante:</strong> este conteúdo é de apoio e bem-estar e não substitui acompanhamento médico ou psicológico.
+Se estiver em risco imediato, ligue <strong>112</strong> (Portugal) ou <strong>190</strong> (Brasil).
+Apoio emocional: Portugal — SNS 24 <strong>808 24 24 24</strong> (aconselhamento psicológico, 24h) e Linha Nacional de Prevenção do Suicídio <strong>1411</strong>;
+Brasil — CVV <strong>188</strong> (gratuito, sigiloso, 24h) ou cvv.org.br.</div>
     </div>
   </div>
 </section>
@@ -700,7 +704,7 @@ button{font-family:inherit; cursor:pointer; border:none; background:none; color:
   <form id="waitlistForm" onsubmit="submitWaitlist(event)">
     <input class="email-input" type="text" required placeholder="Seu nome" id="waitlistName">
     <input class="email-input" type="email" required placeholder="seu@email.com" id="waitlistEmail">
-    <button class="btn-gold" type="submit" id="waitlistSubmitBtn" style="max-width:none;">Confirmar minha vaga</button>
+    <p style="font-size:.88rem;opacity:.8;line-height:1.55;margin:12px 0">Ao confirmar, autoriza o uso do seu nome e e-mail apenas para avisar do lançamento do Respira+. Sem spam, sem venda de dados; pode pedir a remoção a qualquer momento respondendo ao e-mail de aviso.</p><button class="btn-gold" type="submit" id="waitlistSubmitBtn" style="max-width:none;">Confirmar minha vaga</button>
     <p class="waitlist-error" id="waitlistError" style="display:none;">Não conseguimos enviar agora. Verifique sua conexão e tente novamente.</p>
   </form>
   <div class="footer-nav">
@@ -2315,7 +2319,7 @@ async function submitWaitlist(evt){
         email: email,
         _subject: 'Nova inscrição na lista de espera — Respira+',
         _template: 'table',
-        _captcha: 'false'
+        _captcha: 'false', _honey: ''
       })
     });
     if(!res.ok) throw new Error('Falha no envio');
